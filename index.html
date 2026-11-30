@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Canteen Rush – School Arcade Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-backdrop">
+    <main class="game-shell" id="game-shell">
+      <!-- HTML5 Canvas -->
+      <canvas id="game-canvas" width="480" height="640" aria-label="Canteen Rush Game Canvas"></canvas>
+
+      <!-- Damage / Life Loss Vignette Flash -->
+      <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
+
+      <!-- Gameplay HUD -->
+      <header class="hud hidden" id="gameplay-hud">
+        <div class="hud-left">
+          <div class="hud-pill score-pill">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hud-score">0</span>
+          </div>
+          <div class="hud-pill best-pill">
+            <span class="hud-label">BEST</span>
+            <span class="hud-value" id="hud-best">0</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="level-badge" id="hud-level">LVL 1</div>
+          <div class="lives-bar" id="hud-lives" aria-label="Lives remaining">
+            <img src="assets/backgrounds/heart.svg" alt="Life" class="heart-icon" />
+            <img src="assets/backgrounds/heart.svg" alt="Life" class="heart-icon" />
+            <img src="assets/backgrounds/heart.svg" alt="Life" class="heart-icon" />
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" class="icon-btn" id="btn-hud-mute" title="Toggle Sound" aria-label="Toggle Sound">
+            <span id="hud-mute-icon">🔊</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-hud-pause" title="Pause Game" aria-label="Pause Game">
+            ⏸
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Touch Controls (shown on touch/small viewports during play) -->
+      <div class="touch-controls hidden" id="touch-controls">
+        <button type="button" class="touch-pad" id="touch-left" aria-label="Move Left">◀</button>
+        <div class="touch-hint">Drag anywhere or tap arrows</div>
+        <button type="button" class="touch-pad" id="touch-right" aria-label="Move Right">▶</button>
+      </div>
+
+      <!-- SCREEN: MAIN MENU -->
+      <section class="screen active" id="screen-menu" aria-label="Main Menu">
+        <div class="menu-awning"></div>
+        <div class="menu-content">
+          <div class="logo-wrap">
+            <span class="logo-tag">SCHOOL ARCADE</span>
+            <h1 class="game-logo">CANTEEN<br /><span>RUSH!</span></h1>
+          </div>
+
+          <div class="menu-mascot">
+            <img src="assets/food/burger.svg" alt="" class="float-prop prop-1" />
+            <img src="assets/food/pizza.svg" alt="" class="float-prop prop-2" />
+            <img src="assets/food/donut.svg" alt="" class="float-prop prop-3" />
+            <img src="assets/characters/student.svg" alt="Student Mascot" class="mascot-img" />
+          </div>
+
+          <div class="menu-best-badge">
+            🏆 Best Score: <strong id="menu-high-score">0</strong>
+          </div>
+
+          <nav class="menu-buttons">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-play">▶ Play Game</button>
+            <div class="menu-row">
+              <button type="button" class="btn btn-secondary" id="btn-leaderboard">🏆 Leaderboard</button>
+              <button type="button" class="btn btn-secondary" id="btn-howto">📖 How to Play</button>
+            </div>
+            <button type="button" class="btn btn-cream" id="btn-sound-menu">🎵 Sound Settings</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- SCREEN: HOW TO PLAY -->
+      <section class="screen hidden" id="screen-howto" aria-label="How to Play">
+        <div class="card modal-card">
+          <h2 class="card-title">How to Play</h2>
+          <ol class="howto-steps">
+            <li><span>1</span> Move your student left &amp; right (<strong>←/→</strong>, <strong>A/D</strong>, or <strong>touch-drag</strong>).</li>
+            <li><span>2</span> Catch delicious falling food to earn points!</li>
+            <li><span>3</span> Avoid homework books, trash, bottles &amp; broken pencils.</li>
+            <li><span>4</span> Don't let good food hit the floor — you lose 1 life!</li>
+            <li><span>5</span> Survive as the rush speeds up and set a new record!</li>
+          </ol>
+
+          <div class="item-guide">
+            <div class="guide-col good">
+              <h3>Catch (+Score)</h3>
+              <div class="guide-items">
+                <span><img src="assets/food/burger.svg" alt="Burger" />+10</span>
+                <span><img src="assets/food/pizza.svg" alt="Pizza" />+15</span>
+                <span><img src="assets/food/chicken.svg" alt="Chicken" />+20</span>
+                <span><img src="assets/food/fries.svg" alt="Fries" />+10</span>
+                <span><img src="assets/food/milk.svg" alt="Milk" />+5</span>
+                <span><img src="assets/food/donut.svg" alt="Donut" />+15</span>
+              </div>
+            </div>
+            <div class="guide-col bad">
+              <h3>Avoid (-1 ❤️)</h3>
+              <div class="guide-items">
+                <span><img src="assets/obstacles/homework.svg" alt="Homework" />HW</span>
+                <span><img src="assets/obstacles/trash.svg" alt="Trash" />Trash</span>
+                <span><img src="assets/obstacles/bottle.svg" alt="Bottle" />Bottle</span>
+                <span><img src="assets/obstacles/pencil.svg" alt="Pencil" />Pencil</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-howto-back">Got It!</button>
+        </div>
+      </section>
+
+      <!-- SCREEN: LEADERBOARD -->
+      <section class="screen hidden" id="screen-leaderboard" aria-label="Leaderboard">
+        <div class="card modal-card">
+          <div class="card-header-row">
+            <h2 class="card-title">Top 10 Canteen Heroes</h2>
+            <button type="button" class="icon-btn small" id="btn-lb-refresh" title="Refresh Leaderboard" aria-label="Refresh Leaderboard">↻</button>
+          </div>
+          <p class="lb-status" id="lb-status">Loading leaderboard...</p>
+
+          <div class="lb-table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nickname</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="lb-body">
+                <tr><td colspan="3" class="lb-empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btn-lb-back">Back to Menu</button>
+        </div>
+      </section>
+
+      <!-- OVERLAY: PAUSE -->
+      <section class="screen overlay hidden" id="screen-pause" aria-label="Game Paused">
+        <div class="card modal-card compact">
+          <h2 class="card-title">Lunch Break!</h2>
+          <p class="card-subtitle">Game Paused</p>
+          <div class="stack-buttons">
+            <button type="button" class="btn btn-primary" id="btn-resume">▶ Resume</button>
+            <button type="button" class="btn btn-secondary" id="btn-pause-restart">↻ Restart</button>
+            <button type="button" class="btn btn-cream" id="btn-pause-sound">🎵 Sound Settings</button>
+            <button type="button" class="btn btn-outline" id="btn-pause-menu">🏠 Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY: GAME OVER -->
+      <section class="screen overlay hidden" id="screen-gameover" aria-label="Game Over">
+        <div class="card modal-card gameover-card">
+          <div class="new-best-ribbon hidden" id="new-best-ribbon">★ NEW HIGH SCORE! ★</div>
+          <h2 class="card-title">Game Over!</h2>
+
+          <div class="score-summary">
+            <div class="summary-box">
+              <span>Final Score</span>
+              <strong id="go-final-score">0</strong>
+            </div>
+            <div class="summary-box highlight">
+              <span>Highest Score</span>
+              <strong id="go-high-score">0</strong>
+            </div>
+          </div>
+
+          <form class="submit-score-form" id="score-submit-form">
+            <label for="nickname-input" class="input-label">Save to Online Leaderboard</label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="nickname-input"
+                maxlength="16"
+                placeholder="Your nickname..."
+                autocomplete="nickname"
+                required
+              />
+              <button type="submit" class="btn btn-green" id="btn-submit-score">Save</button>
+            </div>
+            <p class="form-feedback" id="score-submit-feedback" aria-live="polite"></p>
+          </form>
+
+          <div class="menu-row">
+            <button type="button" class="btn btn-primary" id="btn-play-again">↻ Play Again</button>
+            <button type="button" class="btn btn-outline" id="btn-go-menu">🏠 Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL: SOUND SETTINGS -->
+      <section class="screen overlay hidden" id="screen-sound" aria-label="Sound Settings">
+        <div class="card modal-card compact">
+          <h2 class="card-title">Sound Settings</h2>
+
+          <div class="setting-row">
+            <span>Mute All Audio</span>
+            <button type="button" class="toggle-btn" id="toggle-mute" aria-pressed="false">OFF</button>
+          </div>
+
+          <div class="setting-slider">
+            <label for="slider-bgm">Music Volume: <strong id="val-bgm">55%</strong></label>
+            <input type="range" id="slider-bgm" min="0" max="100" value="55" />
+          </div>
+
+          <div class="setting-slider">
+            <label for="slider-sfx">SFX Volume: <strong id="val-sfx">80%</strong></label>
+            <input type="range" id="slider-sfx" min="0" max="100" value="80" />
+          </div>
+
+          <div class="stack-buttons">
+            <button type="button" class="btn btn-cream" id="btn-test-sfx">🔔 Test Sound</button>
+            <button type="button" class="btn btn-primary" id="btn-sound-close">Done</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Supabase JS SDK (optional online leaderboard; game works offline if blocked/unconfigured) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="config/supabase.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/leaderboard.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/objects.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

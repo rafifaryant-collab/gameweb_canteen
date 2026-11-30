@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Carton Top -->
+  <polygon points="24,26 40,12 56,26" fill="#FFF3D6" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="34" y="10" width="12" height="5" rx="2" fill="#A8D5A2" stroke="#3E2723" stroke-width="2.8"/>
+  <!-- Carton Body -->
+  <rect x="24" y="26" width="32" height="42" rx="4" fill="#FFF3D6" stroke="#3E2723" stroke-width="3.5"/>
+  <!-- Green Label Band -->
+  <rect x="24" y="38" width="32" height="16" fill="#A8D5A2" stroke="#3E2723" stroke-width="2.8"/>
+  <!-- Milk drop icon -->
+  <path d="M40 41 Q45 47 40 51 Q35 47 40 41 Z" fill="#FFF3D6" stroke="#3E2723" stroke-width="2"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Broken Top Half -->
+  <g transform="translate(-4, -3) rotate(-25 32 30)">
+    <rect x="26" y="14" width="12" height="24" rx="2" fill="#FFD166" stroke="#3E2723" stroke-width="3"/>
+    <rect x="26" y="10" width="12" height="7" rx="2" fill="#FF9F43" stroke="#3E2723" stroke-width="3"/>
+    <polygon points="26,38 38,38 34,43 30,41" fill="#FFE0B2" stroke="#3E2723" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Broken Bottom Half with Tip -->
+  <g transform="translate(6, 6) rotate(22 48 52)">
+    <polygon points="42,36 54,36 51,31 45,33" fill="#FFE0B2" stroke="#3E2723" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="42" y="36" width="12" height="20" fill="#FFD166" stroke="#3E2723" stroke-width="3"/>
+    <polygon points="42,56 54,56 48,70" fill="#FFE0B2" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="46,65 50,65 48,70" fill="#3E2723"/>
+  </g>
+</svg>

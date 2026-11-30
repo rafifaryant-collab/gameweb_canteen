@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Fries sticks -->
+  <rect x="21" y="14" width="8" height="32" rx="3" transform="rotate(-10 25 30)" fill="#FFD166" stroke="#3E2723" stroke-width="3"/>
+  <rect x="30" y="10" width="8" height="34" rx="3" fill="#FFD166" stroke="#3E2723" stroke-width="3"/>
+  <rect x="41" y="12" width="8" height="33" rx="3" transform="rotate(6 45 28)" fill="#FFD166" stroke="#3E2723" stroke-width="3"/>
+  <rect x="50" y="16" width="8" height="30" rx="3" transform="rotate(14 54 31)" fill="#FFD166" stroke="#3E2723" stroke-width="3"/>
+  <!-- Red/Orange Fries Box -->
+  <path d="M18 36 Q40 44 62 36 L56 68 Q40 72 24 68 Z" fill="#FF9F43" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="40" cy="53" r="7" fill="#FFF3D6" stroke="#3E2723" stroke-width="2.5"/>
+</svg>
